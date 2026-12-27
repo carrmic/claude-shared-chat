@@ -1,7 +1,7 @@
 {
   "name": "claude-shared-chat",
   "version": "1.1.0",
-  "description": "Import a Claude chat into Cursor and keep the bound chat in sync with Claude's own session files.",
+  "description": "Claude Shared Chat for Cursor/Grok Build: import a Claude chat and keep the bound chat in sync with Claude's own session files.",
   "author": {
     "name": "carrmic"
   },

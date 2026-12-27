@@ -3,7 +3,7 @@ name: claude-shared-chat
 description: Continues a chosen Claude Code or Claude Desktop Code session in a Cursor chat by reading and updating Claude's own session files. Use when the user says import a Claude chat, connect to a Claude chat, continue a Claude chat in Cursor, bring a Claude chat into Cursor, open my Claude chat here, list my Claude chats, show my Claude Code sessions, which Claude chats can I import, synchronize with a Claude chat, sync this chat with Claude, sync all my bound Claude chats, pull in what Claude added, bring the new Claude messages into Cursor, is this chat bound to Claude, is this a shared Claude chat, unbind this chat from Claude, disconnect this chat from Claude, which Cursor chats are bound to Claude, is automatic pull on, turn off automatic pull from Claude, turn automatic pull back on, find my Claude chat folders, or the Claude chats are in this folder. Also use when a Claude import is waiting for a new chat, or when the current chat is already bound to a Claude session.
 ---
 
-# Claude shared chat
+# Claude Shared Chat for Cursor/Grok Build
 
 Version 1.1.0
 

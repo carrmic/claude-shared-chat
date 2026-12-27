@@ -1,4 +1,4 @@
-# Claude shared chat
+# Claude Shared Chat for Cursor/Grok Build
 
 Version 1.1.0
 
