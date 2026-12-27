@@ -11,10 +11,19 @@ The request chat that starts an import stays separate and unbound. The new Curso
 ## Requirements
 
 - Windows
-- Cursor / Grok Build
-- Claude Code or Claude Desktop Code
-- Python 3
-- Node.js
+- [Cursor / Grok Build](https://cursor.com/download)
+- [Claude Desktop](https://claude.com/download), which includes Claude Code, or [Claude Code](https://code.claude.com/docs/en/setup)
+- [Python 3](https://www.python.org/downloads/)
+- [Node.js](https://nodejs.org/en/download)
+
+Check Python and Node.js:
+
+```powershell
+python --version
+node --version
+```
+
+Python 3 and Node.js are required because the helper scripts and the write-back hook use them. If `python --version` does not print a Python 3 version, install Python 3 and open a new terminal.
 
 Regular Claude chats from claude.ai are not included. Those chats live on Anthropic's servers.
 
