@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "stop": [
+      {
+        "command": "python \"${CURSOR_PLUGIN_ROOT}/hooks/claude-shared-writeback.py\"",
+        "timeout": 120
+      }
+    ]
+  }
+}

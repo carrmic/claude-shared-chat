@@ -1,0 +1,11 @@
+{
+  "name": "claude-shared-chat",
+  "version": "1.1.0",
+  "description": "Import a Claude chat into Cursor and keep the bound chat in sync with Claude's own session files.",
+  "author": {
+    "name": "carrmic"
+  },
+  "repository": "https://github.com/carrmic/claude-shared-chat",
+  "skills": "./skills/claude-shared-chat",
+  "hooks": "./hooks/hooks.json"
+}

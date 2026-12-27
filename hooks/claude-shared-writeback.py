@@ -4,13 +4,34 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
-HELPER = Path.home() / ".cursor" / "skills" / "claude-shared-chat" / "scripts" / "claude_shared.py"
 LOG = Path.home() / ".cursor" / "claude-shared-chats" / "writeback.log"
 PULL_LOG = Path.home() / ".cursor" / "claude-shared-chats" / "pull.log"
+
+
+def helper_path() -> Path:
+    candidates = []
+    plugin_root = os.environ.get("CURSOR_PLUGIN_ROOT")
+    if plugin_root:
+        candidates.append(
+            Path(plugin_root) / "skills" / "claude-shared-chat" / "scripts" / "claude_shared.py"
+        )
+    here = Path(__file__).resolve().parent
+    candidates.append(here.parent / "skills" / "claude-shared-chat" / "scripts" / "claude_shared.py")
+    candidates.append(
+        Path.home() / ".cursor" / "skills" / "claude-shared-chat" / "scripts" / "claude_shared.py"
+    )
+    for path in candidates:
+        if path.is_file():
+            return path
+    return candidates[0]
+
+
+HELPER = helper_path()
 
 
 def log(message: str) -> None:

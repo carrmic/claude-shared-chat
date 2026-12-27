@@ -5,16 +5,16 @@ description: Continues a chosen Claude Code or Claude Desktop Code session in a 
 
 # Claude shared chat
 
-Version 1.0.0
+Version 1.1.0
 
 Use this when the user wants a Cursor chat to continue a Claude Code session on Claude's own files.
 
 Read [reference.md](reference.md) for paths and command details.
 
-The helper is:
+The helper scripts are in the `scripts` folder next to this SKILL.md. Use that folder for every helper command.
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py"
+python "<skill-folder>\scripts\claude_shared.py"
 ```
 
 ## What the user can say
@@ -54,14 +54,14 @@ Ask these questions in the request chat, before creating the new chat. Do not mo
 7. Create the new Cursor chat and fill it with the Claude history before the user opens it:
 
 ```powershell
-node "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\create_filled_chat.js" --session "<session-id>"
+node "<skill-folder>\scripts\create_filled_chat.js" --session "<session-id>"
 ```
 
 The script creates the chat, writes the Claude turns into that chat, titles it with the Claude session title, and prints the new Cursor chat id. Binding then adds `[C] ` at the start of that Cursor title. The filled history is the conversation Claude shows: earlier session files, user messages, assistant replies, compact tool cards, and screenshots. Keep tool results inside the expandable cards. Do not paste them into the assistant reply. Do not send a live message into the new chat to fill it. A live message would make Cursor answer again. An independent import uses this same fill.
 8. If the user chose Bound, bind the new chat, not the request chat:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" bind --session "<session-id>" --cursor-chat "<new-cursor-chat-id>"
+python "<skill-folder>\scripts\claude_shared.py" bind --session "<session-id>" --cursor-chat "<new-cursor-chat-id>"
 ```
 
 If the user chose Independent, do not bind the new chat. A bound chat gets `[C] ` at the start of its Cursor title. An independent chat keeps the plain Claude title.
@@ -126,8 +126,8 @@ Use this when the user asks to synchronize with a Claude chat, sync this chat wi
 5. Tell the user which Claude turns were added. Those turns are added at the end of the bound chat.
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" pull --all
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" pull --name "<chat name>"
+python "<skill-folder>\scripts\claude_shared.py" pull --all
+python "<skill-folder>\scripts\claude_shared.py" pull --name "<chat name>"
 ```
 
 ## Turn automatic pull off or on
@@ -144,9 +144,9 @@ Use this when the user asks whether automatic pull is on, asks to turn automatic
 6. Tell the user whether automatic pull is on or off. Asking to sync still brings Claude turns into Cursor.
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" auto-pull --cursor-chat "<cursor-chat-id>"
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" auto-pull --name "<chat name>" --enabled no
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" auto-pull --all --enabled yes
+python "<skill-folder>\scripts\claude_shared.py" auto-pull --cursor-chat "<cursor-chat-id>"
+python "<skill-folder>\scripts\claude_shared.py" auto-pull --name "<chat name>" --enabled no
+python "<skill-folder>\scripts\claude_shared.py" auto-pull --all --enabled yes
 ```
 
 ## Claude Desktop check

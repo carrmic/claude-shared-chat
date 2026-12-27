@@ -32,16 +32,16 @@ Run these with Python.
 List sessions:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" list
+python "<skill-folder>\scripts\claude_shared.py" list
 ```
 
 Show or save the Claude and Cursor folders for this install:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" paths
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" paths --config "<claude-config-or-projects-folder>"
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" paths --desktop "<claude-code-sessions-folder>"
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" paths --cursor "<cursor-chat-folder>"
+python "<skill-folder>\scripts\claude_shared.py" paths
+python "<skill-folder>\scripts\claude_shared.py" paths --config "<claude-config-or-projects-folder>"
+python "<skill-folder>\scripts\claude_shared.py" paths --desktop "<claude-code-sessions-folder>"
+python "<skill-folder>\scripts\claude_shared.py" paths --cursor "<cursor-chat-folder>"
 ```
 
 `list` shows the chats Claude Desktop currently lists, using each chat's current file. If the same session id exists in more than one Claude project folder, the current file is the copy in the project folder for the working directory Claude Desktop has open. Write-back uses that same file. If another copy has later turns, those turns are copied onto the open file before a new turn is written. Desktop's working directory is not changed to a project folder that does not already contain that session file. The import question offers those chats by title and last updated time. Do not also print the full list in the request chat. If the same session appears twice, offer it once. If more than one chat fits the request, or two choices would look the same, say briefly what differs before asking. When a long chat is compacted or forked, Claude starts a new session file and leaves the old file on disk with the same title. Those earlier files are hidden from the list so the same chat is not offered more than once. They stay on disk, and `read` still opens them so the transferred chat includes the earlier conversation. Transcript files with no current Desktop session, or with an archived Desktop session, stay on disk and stay off the list. `bind` and `read` still work if a session id is given directly.
@@ -49,31 +49,31 @@ python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared
 Check whether writing is safe:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" status --session "<session-id>"
+python "<skill-folder>\scripts\claude_shared.py" status --session "<session-id>"
 ```
 
 Show the recent Claude turns that the new chat should display:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" recent --session "<session-id>"
+python "<skill-folder>\scripts\claude_shared.py" recent --session "<session-id>"
 ```
 
 Check whether an import is waiting for a new chat:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" handoff
+python "<skill-folder>\scripts\claude_shared.py" handoff
 ```
 
 Export the Claude turns that the new Cursor chat should be filled with:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" events --session "<session-id>"
+python "<skill-folder>\scripts\claude_shared.py" events --session "<session-id>"
 ```
 
 Create a new Cursor chat and fill it with that Claude history before the user opens it:
 
 ```powershell
-node "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\create_filled_chat.js" --session "<session-id>"
+node "<skill-folder>\scripts\create_filled_chat.js" --session "<session-id>"
 ```
 
 The script prints the new Cursor chat id and title. The filled chat shows the same conversation Claude shows: user messages, assistant replies, compact tool cards, and screenshots. Tool results stay inside the expandable cards. They are not pasted into the assistant reply. When Claude saved a long result to a tool-results file, the card uses that saved file. Cursor writes its own summary for a finished tool group. A Claude tool-load step is stored as its own tool card, so Cursor counts the web searches separately from that load. After the user picks the Claude chat, ask whether the new chat is bound or independent. Bind a bound import. Do not bind an independent import. Do not bind the request chat. Do not send a live message into the new chat just to make the history appear.
@@ -81,7 +81,7 @@ The script prints the new Cursor chat id and title. The filled chat shows the sa
 Prepare an import for a new chat only if automatic create-and-fill fails. This does not bind the request chat:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" handoff --session "<session-id>" --from-chat "<request-chat-id>"
+python "<skill-folder>\scripts\claude_shared.py" handoff --session "<session-id>" --from-chat "<request-chat-id>"
 ```
 
 Pass `--independent` when the user chose an independent copy.
@@ -89,25 +89,25 @@ Pass `--independent` when the user chose an independent copy.
 Claim that pending import in the new chat:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" claim --cursor-chat "<new-cursor-chat-id>"
+python "<skill-folder>\scripts\claude_shared.py" claim --cursor-chat "<new-cursor-chat-id>"
 ```
 
 Check whether a Claude session is already bound to a Cursor chat that still exists:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" bound --session "<session-id>"
+python "<skill-folder>\scripts\claude_shared.py" bound --session "<session-id>"
 ```
 
 List the Cursor chats that are currently bound:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" bindings
+python "<skill-folder>\scripts\claude_shared.py" bindings
 ```
 
 Bind this Cursor chat to a Claude session:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" bind --session "<session-id>" --cursor-chat "<cursor-chat-id>"
+python "<skill-folder>\scripts\claude_shared.py" bind --session "<session-id>" --cursor-chat "<cursor-chat-id>"
 ```
 
 `binding --cursor-chat` matches only that chat id. Pass the current chat id every time. Without a chat id, `binding` reports `needsChatId` and does not treat the chat as shared. An unbound chat reports `shared: false`, even when another Cursor chat is already bound. `bound --session` reports a live binding only when that Cursor chat still exists. `bind` refuses a second live binding for the same Claude session. Bind again with the new chat id when the same bound imported chat continues after a workspace move. Use `--replace` only for that continuation. An independent import stays unbound.
@@ -117,13 +117,13 @@ After a bound import, `bind` puts `[C] ` at the start of the Cursor chat title. 
 Read the shared chat, including earlier session files, summaries, tool cards, and screenshots:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" read --session "<session-id>"
+python "<skill-folder>\scripts\claude_shared.py" read --session "<session-id>"
 ```
 
 Clear the binding when this Cursor chat should stop sharing a Claude session:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" unbind --cursor-chat "<cursor-chat-id>"
+python "<skill-folder>\scripts\claude_shared.py" unbind --cursor-chat "<cursor-chat-id>"
 ```
 
 Ask which bound chat to unbind with a clickable question when more than one could match. `unbind` first writes any finished turns from while the chat was bound that are not yet in Claude. If those turns are still waiting, or Claude's transcript moved on, `unbind` leaves the chat bound. After a successful unbind, the binding is removed and `[C] ` is taken off the start of the Cursor title. If the user renamed the chat, only that leading mark is removed. The Cursor chat keeps its history and project folder. Later turns stay in Cursor. Claude's session files stay where they are.
@@ -131,39 +131,39 @@ Ask which bound chat to unbind with a clickable question when more than one coul
 Put `[C] ` on every currently bound Cursor chat:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" mark-titles
+python "<skill-folder>\scripts\claude_shared.py" mark-titles
 ```
 
 Show memory, file history, working directory, and earlier session files:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" context --session "<session-id>"
+python "<skill-folder>\scripts\claude_shared.py" context --session "<session-id>"
 ```
 
 Check status, flush queued turns if Desktop is quit, and report conflicts:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" sync --session "<session-id>"
+python "<skill-folder>\scripts\claude_shared.py" sync --session "<session-id>"
 ```
 
 Save the close permission for the current import:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" permission --allow-quit yes
+python "<skill-folder>\scripts\claude_shared.py" permission --allow-quit yes
 ```
 
 Write any finished bound-chat turns that are not yet in Claude:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" catch-up --cursor-chat "<cursor-chat-id>"
+python "<skill-folder>\scripts\claude_shared.py" catch-up --cursor-chat "<cursor-chat-id>"
 ```
 
 Pull finished Claude turns that the bound Cursor chat does not already have:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" pull --all
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" pull --name "<chat name>"
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" pull --cursor-chat "<cursor-chat-id>"
+python "<skill-folder>\scripts\claude_shared.py" pull --all
+python "<skill-folder>\scripts\claude_shared.py" pull --name "<chat name>"
+python "<skill-folder>\scripts\claude_shared.py" pull --cursor-chat "<cursor-chat-id>"
 ```
 
 `pull` compares Claude's file time and size with the last check. If both are the same, it stops. If the file changed, it appends finished Claude turns that the bound chat does not already have. It matches those turns against the bound chat's current history, including turns already pulled in. `--all` syncs every live bound chat. `--name` matches the Cursor title or the Claude title. Use `--dry-run` to see the turns it would append. Use `--wait-idle` to keep trying while that chat is still answering. Cursor turns already in the bound chat are not appended again. Pulled turns are added at the end of the bound chat.
@@ -173,15 +173,15 @@ python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared
 Automatic pull is on by default. A binding with no `autoPull` value is treated as on. `auto-pull` checks or changes that setting for one bound chat or every bound chat. `--enabled no` turns the after-reply pull off. `--enabled yes` turns it back on. `pull` still works when automatic pull is off.
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" auto-pull --cursor-chat "<cursor-chat-id>"
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" auto-pull --name "<chat name>" --enabled no
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" auto-pull --all --enabled yes
+python "<skill-folder>\scripts\claude_shared.py" auto-pull --cursor-chat "<cursor-chat-id>"
+python "<skill-folder>\scripts\claude_shared.py" auto-pull --name "<chat name>" --enabled no
+python "<skill-folder>\scripts\claude_shared.py" auto-pull --all --enabled yes
 ```
 
 Append one finished Cursor turn:
 
 ```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py" append --cursor-chat "<cursor-chat-id>" --turn-file "$env:TEMP\claude-shared-turn.json"
+python "<skill-folder>\scripts\claude_shared.py" append --cursor-chat "<cursor-chat-id>" --turn-file "$env:TEMP\claude-shared-turn.json"
 ```
 
 `append`, `sync`, `flush`, and `pending` write or flush only for the bound Cursor chat id. The request chat cannot write Claude's transcript. If Desktop is open and closing is not allowed, `append` queues the turn instead of failing.

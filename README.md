@@ -1,8 +1,10 @@
 # Claude shared chat
 
-Version 1.0.0
+Version 1.1.0
 
-This Cursor skill continues a chosen Claude Code or Claude Desktop Code session in a Cursor chat. A bound chat reads and updates Claude's own session files, so later turns can stay on the same Claude transcript.
+This Grok Build plugin continues a chosen Claude Code or Claude Desktop Code session in a Cursor chat. A bound chat reads and updates Claude's own session files, so later turns can stay on the same Claude transcript.
+
+The plugin includes the skill, the helper scripts, and the write-back hook. Installing the plugin turns all of that on together. It does not need to be listed in the marketplace.
 
 The request chat that starts an import stays separate and unbound. The new Cursor chat is filled with the Claude history before it is opened.
 
@@ -18,27 +20,22 @@ Regular Claude chats from claude.ai are not included. Those chats live on Anthro
 
 ## Install
 
-1. Copy this repository to:
+1. Copy or clone this repository to:
 
 ```text
-%USERPROFILE%\.cursor\skills\claude-shared-chat
+%USERPROFILE%\.cursor\plugins\local\claude-shared-chat
 ```
 
-2. Copy `hooks\claude-shared-writeback.py` to:
+2. Reload Cursor, or run Developer: Reload Window.
+3. Open Customize and confirm that the `claude-shared-chat` plugin, its skill, and its stop hook are loaded.
 
-```text
-%USERPROFILE%\.cursor\hooks\claude-shared-writeback.py
-```
-
-3. Add the `stop` hook from `hooks.json` to `%USERPROFILE%\.cursor\hooks.json`. If that file already has other hooks, keep them and add this `stop` entry.
-
-The hook writes each finished bound Cursor turn back to Claude. Sharing only the skill folder does not install the hook.
+The hook writes each finished bound Cursor turn back to Claude. Do not also install the same skill and hook separately, or write-back can run twice.
 
 ## First run
 
 On the first run, the helper finds this computer's Claude folders and Cursor chat folders and saves them for that install. Later runs reuse the saved folders. If a saved folder is missing, it searches again. If it cannot find one clear match, it asks where the folders are.
 
-Saved paths stay in that install's settings. They are not stored in the skill files.
+Saved paths stay in that install's settings. They are not stored in the plugin files.
 
 ## Use
 
@@ -77,10 +74,6 @@ A bound Cursor chat title starts with `[C] `.
 
 ## Commands
 
-The helper is:
+The helper scripts are in `skills/claude-shared-chat/scripts`, next to `SKILL.md`.
 
-```powershell
-python "$env:USERPROFILE\.cursor\skills\claude-shared-chat\scripts\claude_shared.py"
-```
-
-See [SKILL.md](SKILL.md) and [reference.md](reference.md) for the full command list and write rules.
+See [skills/claude-shared-chat/SKILL.md](skills/claude-shared-chat/SKILL.md) and [skills/claude-shared-chat/reference.md](skills/claude-shared-chat/reference.md) for the full command list and write rules.
